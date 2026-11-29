@@ -9,7 +9,7 @@
 
 ## 1. Project Overview
 
-The **Online Food Delivery Hub Platform (OFDH)** is a centralized desktop software subsystem built with **C# WPF and SQLite** for **SaigonBite's** multi-brand cloud kitchens. The platform eliminates manual paper-ticket bottlenecks by automating capacity-aware order routing (busy-hub threshold ≥ 15 active orders and quiet-hub incentive ≤ 3 active orders), enabling barrier-free onboarding for foreign tourists via passport and email authentication (nullable local phone number), enforcing real-time order state tracking across kitchens and shippers, and providing full catalog CRUD and KPI reporting dashboards.
+The **Online Food Delivery Hub Platform (OFDH)** is a centralized desktop software subsystem built with **C# (.NET 10 WPF) and SQLite** for **SaigonBite's** multi-brand cloud kitchens. The platform eliminates manual paper-ticket bottlenecks by automating capacity-aware order routing (busy-hub threshold ≥ 15 active orders and quiet-hub incentive ≤ 3 active orders), enabling barrier-free onboarding for foreign tourists via passport and email authentication (nullable local phone number), enforcing real-time order state tracking across kitchens and shippers, and providing full catalog CRUD and KPI reporting dashboards.
 
 ---
 
@@ -64,16 +64,18 @@ SaigonBite-OFDH-TeamG2/
 │       ├── 01_create_tables.sql
 │       └── 02_seed_data.sql
 ├── src/
-│   └── SaigonBite.OFDH/
-│       ├── Views/                # WPF XAML screens (6 integrated use case tabs)
-│       ├── Controllers/          # Application controllers matching Section III
-│       ├── Domain/               # 13 persistent business entity classes
-│       ├── DataAccess/           # SQLite DAOs, DatabaseConnection, and mock adapters
-│       └── Tests/                # Post-condition verification suite (T-01 to T-24)
+│   ├── SaigonBite.OFDH.sln       # .NET 10 solution file
+│   ├── SaigonBite.OFDH/
+│   │   ├── Views/                # WPF XAML screens (6 integrated use case tabs: UC1, UC3, UC8, UC10, UC14, UC16)
+│   │   ├── Controllers/          # Application controllers matching Section III + ShipperNotificationService
+│   │   ├── Domain/               # Persistent business entities & reporting KPI models
+│   │   ├── DataAccess/           # SQLite DAOs, DatabaseConnection, and PaymentGatewayAdapter
+│   │   └── Styles/               # Shared WPF Theme.xaml
+│   └── SaigonBite.OFDH.Tests/    # xUnit automated test suite (37/37 passing tests across all 6 UCs)
 ├── UC1_RegisterCustomer_524H0134/
 │   ├── 01_Analysis/              # Codes/ & Diagrams/ (Activity, SSD, StateMachine)
 │   ├── 02_Design/                # Codes/ & Diagrams/ (DesignClass, Communication, Sequence, FinalDesign)
-│   ├── 03_Implementation_UI/     # Codes/ & Diagrams/ (ModifiedSequenceDiagram), UI/ & UI_Prototype_Link.txt
+│   ├── 03_Implementation_UI/     # Codes/ & Diagrams/ (ModifiedSequenceDiagram), UI/
 │   └── 04_Testing/               # Unit/integration test logs and evidence for UC1
 ├── UC3_PlaceOrder_524H0012/
 │   ├── 01_Analysis/
@@ -111,19 +113,24 @@ SaigonBite-OFDH-TeamG2/
 - **Agile Sprint Workbook (Excel):** Available in `00_Project_Management/Workbook_And_Logs/TeamG2_RAD_Team_Workbook.xlsx`
 - **Part 1 Project Proposal (PDF):** Available in `00_Project_Management/Part1_Proposal/TeamG2_Proposal_for_SaigonBite.pdf`
 - **SQLite Schema & Seed Scripts:** Available in `03_Shared_Models_Section_IV/SQL/`
-- **Interactive UI Prototype (Canva):** `[Paste Shared Canva Public View Link Here]`
+- **Interactive UI Prototype (Canva):** [UI Prototype Link](https://canva.link/w53ebscaxh18ciw)
+- **Demo Video:** `[]`
+- **GitHub Release Tag:** [v1.0.0](https://github.com/DawnRighteous21/RAD_FinalTerm_Team_G2/releases/tag/v1.0.0)
 - **Modelling Tool:** PlantUML (`.puml` source files included alongside exported `.png` diagrams)
 
 ---
 
 ## 5. Architecture & How to Run (Part 3 Implementation)
 
-- **Tech Stack:** C# (.NET 8/9 WPF), SQLite (`Microsoft.Data.Sqlite`), PlantUML, Canva (UI Prototype).
+- **Prerequisites:** Windows 10/11 with **.NET 10 SDK** installed.
+- **Tech Stack:** C# (.NET 10 WPF), SQLite (`Microsoft.Data.Sqlite`), xUnit, PlantUML, Canva (UI Prototype).
 - **Layered Architecture:** `Views (WPF)` → `Controllers` → `Domain` → `DataAccess (SQLite DAO)` → `saigonbite.db`.
-- **Quick Start:**
-  ```bash
-  cd src/SaigonBite.OFDH
-  dotnet restore
-  dotnet run
+- **Run Automated Tests (37/37 xUnit Tests):**
+  ```powershell
+  dotnet test src/SaigonBite.OFDH.sln
   ```
-  _On first launch, `DatabaseConnection` automatically initializes `saigonbite.db` using `03_Shared_Models_Section_IV/SQL/01_create_tables.sql` and `02_seed_data.sql`._
+- **Quick Start (Desktop App):**
+  ```powershell
+  dotnet run --project src/SaigonBite.OFDH/SaigonBite.OFDH.csproj
+  ```
+  _On first launch, `DatabaseConnection` automatically initializes `saigonbite.db` using `03_Shared_Models_Section_IV/SQL/01_create_tables.sql` and `02_seed_data.sql`. To reset the database to a clean seeded state, delete `src/SaigonBite.OFDH/bin/Debug/net10.0-windows/saigonbite.db` and re-run._
